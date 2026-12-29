@@ -109,7 +109,7 @@ class Juego(app: Application) : AndroidViewModel(app) {
             override fun onMessage(w: WebSocket, t: String) { ui.post {
                 if (w === ws) runCatching { recibir(JSONObject(t)) }.onFailure { error = "Mensaje no válido de la Balotera" }
             } }
-            override fun onFailure(w: WebSocket, t: Throwable, r: Response?) { ui.post { caida(w) } }
+            override fun onFailure(w: WebSocket, t: Throwable, r: Response?) { ui.post { caida(w); if (w === ws) error += "\n${m.host}:${m.puerto}\n${t.message}" } }
             override fun onClosing(w: WebSocket, c: Int, r: String) { w.close(1000, null); ui.post { caida(w) } }
         })
     }
